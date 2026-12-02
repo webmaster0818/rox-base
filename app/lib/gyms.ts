@@ -751,7 +751,7 @@ export const GYMS: Gym[] = [
     checked: "2026-12-02",
   },
   {
-    slug: "trive-hgp-hyrox-program",
+    slug: "trive-hgp-program",
     name: "GYM & STUDIO TRIVE（トライブ）",
     company: "株式会社Unchain",
     pref: "大阪府",
@@ -960,7 +960,7 @@ export const GYMS: Gym[] = [
     checked: "2026-12-02",
   },
   {
-    slug: "h-fieldsendai-h-field-hyrox-html",
+    slug: "h-fieldsendai-h-field",
     name: "H-Field Sports Performance Center",
     company: "株式会社H-Field",
     pref: "宮城県",
@@ -1530,7 +1530,7 @@ export const GYMS: Gym[] = [
     checked: "2026-12-02",
   },
   {
-    slug: "tls-tribe-tls-fitness-nagahara-x-hyrox-training-club",
+    slug: "tls-tribe-tls-fitness-nagahara-x-training",
     name: "TLS FITNESS NAGAHARA × HYROX TRAINING CLUB",
     company: "株式会社TLS",
     pref: "東京都",
@@ -1891,7 +1891,7 @@ export const GYMS: Gym[] = [
     checked: "2026-12-02",
   },
   {
-    slug: "element-gym-ikejiriohashi-hyrox",
+    slug: "element-gym-ikejiriohashi",
     name: "ELEMENT池尻大橋店",
     company: "株式会社MIGRIDS（マイグリッズ）",
     pref: "東京都",
@@ -1986,7 +1986,7 @@ export const GYMS: Gym[] = [
     checked: "2026-12-02",
   },
   {
-    slug: "tls-tribe-musashiseki-hyrox-training-club",
+    slug: "tls-tribe-musashiseki-training",
     name: "TLS FITNESS MUSASHISEKI × HYROX TRAINING CLUB",
     company: "株式会社TLS",
     pref: "東京都",
@@ -2233,7 +2233,7 @@ export const GYMS: Gym[] = [
     checked: "2026-12-02",
   },
   {
-    slug: "freeleticsgoals-index-html",
+    slug: "freeleticsgoals",
     name: "Freeletics Goals",
     company: "Freeletics Goals株式会社",
     pref: "神奈川県",

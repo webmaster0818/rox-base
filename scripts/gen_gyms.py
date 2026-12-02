@@ -32,10 +32,18 @@ def slugify(s: str) -> str:
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
     return s
 
+def clean_seg(x: str) -> str:
+    # index.html のような拡張子つきのパスは、拡張子を落としてから語ごとに不要語を外す
+    # （落とさないと "index-html" が1語として残り、スラッグに出てしまう）
+    x = re.sub(r"\.(html?|php|aspx?|cgi|do)$", "", x, flags=re.I)
+    # 数字は落とさない（grandstone.jp/motomachi-2/ のように店舗を分ける番号のことがある）
+    toks = [t for t in slugify(x).split("-") if t and t not in STOP]
+    return "-".join(toks)
+
 def make_slug(r):
     u = urlparse(r["公式URL"] or r["HYROX明記URL"])
     host = (u.netloc or "").replace("www.", "").split(".")[0]
-    segs = [slugify(x) for x in u.path.split("/") if x]
+    segs = [clean_seg(x) for x in u.path.split("/") if x]
     segs = [x for x in segs if x and x not in STOP and not re.fullmatch(r"\d+", x)]
     tail = segs[-1] if segs else ""
     base = slugify(host)
