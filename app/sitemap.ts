@@ -9,6 +9,7 @@ export const dynamic = "force-static";
 const paths = [
   "/",
   "/gyms/",
+    "/races/",
   ...PREFS.filter((p) => p.count >= AREA_MIN).map((p) => `/gyms/area/${p.slug}/`),
   ...GYMS.map((g) => `/gyms/${g.slug}/`),
   "/about/",
@@ -23,6 +24,7 @@ const paths = [
 function sourcesFor(p: string): string[] {
   if (p === "/") return ["app/page.tsx", "app/lib/site.ts"];
   if (p === "/gyms/") return ["app/gyms/page.tsx", "app/lib/gyms.ts"];
+  if (p === "/races/") return ["app/races/page.tsx", "app/lib/races.ts"];
   if (p.startsWith("/gyms/area/")) return ["app/gyms/area", "app/lib/gyms.ts"];
   if (p.startsWith("/gyms/")) return ["app/gyms/[slug]", "app/lib/gyms.ts"];
   return [`app${p}`];

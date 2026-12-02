@@ -16,6 +16,7 @@ export const DISCLOSURE =
 // 準備中のセクションをリンクにすると404になるので、公開したらここに足す。
 export const NAV: { href: string; label: string }[] = [
   { href: "/gyms/", label: "ジムを探す" },
+  { href: "/races/", label: "大会日程" },
   { href: "/about/", label: "運営者情報" },
   { href: "/verification-policy/", label: "情報の確認方法" },
 ];
@@ -25,7 +26,6 @@ export const PLANNED: { label: string; detail: string }[] = [
   { label: "HYROXとは", detail: "競技の流れ、何をどの順番で行うのかを公式の記載にもとづいて整理します。" },
   { label: "8種目の解説", detail: "各種目の内容と重量区分を、部門ごとに分けてまとめます。" },
   { label: "部門（ディビジョン）", detail: "個人・ダブルス・リレーなどの違いと、選ぶときの考え方をまとめます。" },
-  { label: "大会日程", detail: "日本国内および近隣の開催予定を、会場・日付・申込先の出典つきで掲載します。" },
   { label: "エントリー方法", detail: "申込の手順、必要なもの、締切の考え方をまとめます。" },
   { label: "トレーニング", detail: "種目ごとの練習方法と、本番までの組み立て方をまとめます。" },
   { label: "装備・シューズ", detail: "必要な装備と、選ぶときに確認する点をまとめます。" },
