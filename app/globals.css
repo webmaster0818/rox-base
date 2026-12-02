@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ROX BASE — Design System
+   「競技の計測盤」: グラファイト × 計測ブルー × オフホワイト
+   見出し: Barlow Condensed + Noto Sans JP ／ 本文: Noto Sans JP
+   ============================================================ */
+
+@theme inline {
+  --font-sans: var(--font-noto-sans-jp);
+  --font-display: var(--font-barlow);
+
+  --color-ink: #0e1116;
+  --color-ink-soft: #39414c;
+  --color-muted: #717d8c;
+  --color-paper: #f6f7f9;
+  --color-paper-deep: #eceff3;
+  --color-blue: #1452f0;
+  --color-blue-deep: #0c37a8;
+  --color-blue-pale: #e7eeff;
+  --color-line: #dde2e9;
+  --color-signal: #e0530a;
+}
+
+body {
+  background: #f6f7f9;
+  color: #0e1116;
+  font-family: var(--font-noto-sans-jp), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-barlow), var(--font-noto-sans-jp), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* --- 装飾 --- */
+.eyebrow {
+  font-family: var(--font-barlow), sans-serif;
+  font-size: 0.74rem; letter-spacing: 0.24em; color: #1452f0; font-weight: 700;
+  text-transform: uppercase;
+}
+.rule-blue { position: relative; padding-bottom: 0.7rem; }
+.rule-blue::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 2.8rem; height: 3px; background: #1452f0;
+}
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid #1452f0; color: #1452f0; background: #e7eeff;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+  padding: 0.2rem 0.7rem; border-radius: 3px;
+}
+.tag--muted { border-color: #c3cad4; color: #5d6775; background: #eef0f3; }
+
+/* --- Header / Footer --- */
+.site-header {
+  background: rgba(246, 247, 249, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #dde2e9;
+}
+.nav-link { position: relative; transition: color .2s; font-weight: 500; }
+.nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
+  height: 2px; background: #1452f0;
+  transform: scaleX(0); transition: transform .25s ease;
+}
+.nav-link:hover { color: #1452f0; }
+.nav-link:hover::after { transform: scaleX(1); }
+.site-footer { background: #0e1116; }
+.footer-link { font-size: 0.85rem; color: rgba(246, 247, 249, 0.66); transition: color .2s; }
+.footer-link:hover { color: #7ea6ff; }
+
+/* --- 部品 --- */
+.btn-blue {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #1452f0; color: #fff;
+  font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em;
+  padding: 0.8rem 1.8rem; border-radius: 3px;
+  transition: background .2s, transform .15s;
+}
+.btn-blue:hover { background: #0c37a8; transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: transparent; color: #0e1116;
+  font-weight: 700; font-size: 0.9rem;
+  padding: 0.8rem 1.8rem; border: 1.5px solid #0e1116; border-radius: 3px;
+  transition: background .2s, color .2s;
+}
+.btn-outline:hover { background: #0e1116; color: #f6f7f9; }
+.card {
+  background: #ffffff; border: 1px solid #dde2e9; border-radius: 6px;
+  transition: box-shadow .2s, transform .15s;
+}
+.card:hover { box-shadow: 0 8px 22px rgba(14, 17, 22, 0.08); transform: translateY(-2px); }
+.notice {
+  background: #e7eeff; border-left: 4px solid #1452f0; border-radius: 0 5px 5px 0;
+}
+.notice-signal {
+  background: #fdeee4; border-left: 4px solid #e0530a; border-radius: 0 5px 5px 0;
+}
+.table-spec { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.table-spec th {
+  background: #0e1116; color: #f6f7f9; font-weight: 700;
+  padding: 0.6rem 0.9rem; text-align: left; white-space: nowrap;
+}
+.table-spec td { padding: 0.6rem 0.9rem; border-bottom: 1px solid #dde2e9; background: #fff; vertical-align: top; }
+.table-spec tr:nth-child(even) td { background: #f9fafb; }
+
+/* --- パンくず --- */
+.crumbs { font-size: 0.78rem; color: #717d8c; }
+.crumbs a { color: #717d8c; }
+.crumbs a:hover { color: #1452f0; }
+
+/* --- レスポンシブ補助 (Tailwind v4 lg:hidden未生成対策) --- */
+.only-mobile { display: block; }
+@media (min-width: 1024px) { .only-mobile { display: none; } }
