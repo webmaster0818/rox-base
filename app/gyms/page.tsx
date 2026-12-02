@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "../components/Breadcrumbs";
-import { GYMS, PREFS, TIERS, AREA_MIN, EVIDENCE_NOTE } from "../lib/gyms";
+import { GYMS, PREFS, TIERS, AREA_MIN, EVIDENCE_NOTE, tierLabel } from "../lib/gyms";
 import { SITE_NAME } from "../lib/site";
 
 export const metadata: Metadata = {
@@ -90,7 +90,7 @@ export default function GymsHub() {
                   </Link>
                 </td>
                 <td className="whitespace-nowrap">{g.pref}{g.city}</td>
-                <td className="whitespace-nowrap">{g.tier}</td>
+                <td className="whitespace-nowrap">{tierLabel(g.tier)}</td>
                 <td>{EVIDENCE_NOTE[g.evidence] ?? g.evidence}</td>
                 <td className="whitespace-nowrap">{g.checked}</td>
               </tr>

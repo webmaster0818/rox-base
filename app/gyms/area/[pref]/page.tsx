@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "../../../components/Breadcrumbs";
-import { GYMS, PREFS, AREA_MIN, EVIDENCE_NOTE } from "../../../lib/gyms";
+import { GYMS, PREFS, AREA_MIN, EVIDENCE_NOTE, tierLabel } from "../../../lib/gyms";
 
 const areas = () => PREFS.filter((p) => p.count >= AREA_MIN);
 
@@ -58,7 +58,7 @@ export default async function AreaPage({ params }: { params: Promise<{ pref: str
                   <span className="block text-xs text-muted mt-0.5">{EVIDENCE_NOTE[g.evidence] ?? g.evidence}</span>
                 </td>
                 <td className="whitespace-nowrap">{g.city}</td>
-                <td className="whitespace-nowrap">{g.tier}</td>
+                <td className="whitespace-nowrap">{tierLabel(g.tier)}</td>
                 <td>{g.trial || "記載なし"}</td>
                 <td className="whitespace-nowrap">{g.checked}</td>
               </tr>

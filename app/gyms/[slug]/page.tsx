@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import { JsonLd } from "../../components/JsonLd";
-import { GYMS, PREFS, AREA_MIN, EVIDENCE_NOTE } from "../../lib/gyms";
+import { GYMS, PREFS, AREA_MIN, EVIDENCE_NOTE, tierLabel } from "../../lib/gyms";
 import { SITE_URL } from "../../lib/site";
 
 export function generateStaticParams() {
@@ -22,12 +22,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const NA = "記載なし";
-const row = (label: string, value: string) => (
-  <tr key={label}>
-    <th>{label}</th>
-    <td className={value === NA ? "text-muted" : ""}>{value || NA}</td>
-  </tr>
-);
+
+// 収集データは複数の記載を「；」でつないでいる。1件ずつ分けて出す（文字はそのまま）。
+const row = (label: string, value: string) => {
+  const v = value || NA;
+  const parts = v.split("；").map((x) => x.trim()).filter(Boolean);
+  const muted = v.startsWith(NA) ? "text-muted" : "";
+  return (
+    <tr key={label}>
+      <th>{label}</th>
+      <td className={muted}>
+        {parts.length > 1 ? (
+          <ul className="space-y-1">
+            {parts.map((p, i) => (
+              <li key={i}>{p}</li>
+            ))}
+          </ul>
+        ) : (
+          v
+        )}
+      </td>
+    </tr>
+  );
+};
 
 export default async function GymPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -67,7 +84,7 @@ export default async function GymPage({ params }: { params: Promise<{ slug: stri
       />
       <p className="eyebrow mt-4">{g.pref}{g.city}</p>
       <h1 className="mt-2 text-3xl rule-blue">{g.name}</h1>
-      <p className="mt-4"><span className="tag">{g.tier}</span></p>
+      <p className="mt-4"><span className="tag">{tierLabel(g.tier)}</span></p>
 
       <h2 className="mt-10 text-xl rule-blue">公式サイトの記載</h2>
       <blockquote className="notice mt-4 p-5 text-[15px] leading-relaxed">
@@ -89,7 +106,7 @@ export default async function GymPage({ params }: { params: Promise<{ slug: stri
             {row("運営会社", g.company)}
             {row("所在地", g.address)}
             {row("最寄り駅", g.station)}
-            {row("HYROXの区分", g.tier)}
+            {row("HYROXの区分", tierLabel(g.tier))}
             {row("体験・ビジター", g.trial)}
             {row("料金の記載", g.price)}
             {row("HYROX関連の設備", g.facility)}
@@ -122,7 +139,7 @@ export default async function GymPage({ params }: { params: Promise<{ slug: stri
                 <Link href={`/gyms/${n.slug}/`} className="text-sm font-bold underline text-blue">
                   {n.name}
                 </Link>
-                <p className="mt-1 text-xs text-muted">{n.pref}{n.city}／{n.tier}</p>
+                <p className="mt-1 text-xs text-muted">{n.pref}{n.city}／{tierLabel(n.tier)}</p>
               </li>
             ))}
           </ul>

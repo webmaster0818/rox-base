@@ -2690,3 +2690,8 @@ export const EVIDENCE_NOTE: Record<string, string> = {
   "運営会社PRのみ": "運営会社の発表に書かれています（店舗ページには個別の記載なし）",
   "公式LP": "公式サイトからリンクされた専用ページに書かれています",
 };
+
+// tier はデータ上の区分キー（"Training Club" 等）。画面に出すときは TIERS の日本語ラベルを使う。
+export function tierLabel(key: string): string {
+  return TIERS.find((t) => t.key === key)?.label ?? key;
+}
