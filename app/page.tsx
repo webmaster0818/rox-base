@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_NAME, SITE_TAGLINE, PLANNED, OFFICIAL_JP, OFFICIAL_GLOBAL } from "./lib/site";
 import { GYMS, PREFS, TIERS, AREA_MIN } from "./lib/gyms";
+import { RACES } from "./lib/races";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -127,6 +128,42 @@ export default function Home() {
             </Link>
           </p>
         </div>
+      </section>
+
+      {/* 大会日程（公開済みのセクション） */}
+      <section className="mx-auto max-w-6xl px-4 pb-12">
+        <p className="eyebrow">RACE SCHEDULE</p>
+        <h2 className="mt-2 text-2xl rule-blue">日本の大会日程</h2>
+        <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-ink-soft">
+          日本で開催されるHYROXの大会を{RACES.length}件まとめています。開催日・会場・参加区分に、
+          出どころのページへのリンクと確認した日を付けました。
+          <strong>出どころが主催の発表か、ジムや媒体の記事かも分けて書いています。</strong>
+        </p>
+        <div className="mt-6 overflow-x-auto">
+          <table className="table-spec">
+            <thead>
+              <tr>
+                <th>大会</th>
+                <th>開催日</th>
+                <th>会場</th>
+              </tr>
+            </thead>
+            <tbody>
+              {RACES.map((r) => (
+                <tr key={r.id}>
+                  <td className="whitespace-nowrap">{r.name}</td>
+                  <td>{r.date.split("※")[0].split("［")[0]}</td>
+                  <td>{r.venue}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-5">
+          <Link href="/races/" className="btn-outline">
+            大会日程の詳細と出典を見る
+          </Link>
+        </p>
       </section>
 
       {/* 掲載の方針 */}
