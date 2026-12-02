@@ -22,6 +22,7 @@ const barlow = Barlow_Condensed({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: { google: "qdhV5ezOkd4KToEYqWsTVdc_mCkUtmJTd6SuqA49G2I" },
   title: {
     default: `${SITE_NAME}｜${SITE_TAGLINE}`,
     template: `%s｜${SITE_NAME}`,
