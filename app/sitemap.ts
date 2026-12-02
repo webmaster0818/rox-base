@@ -1,12 +1,16 @@
 import type { MetadataRoute } from "next";
 import { execFileSync } from "node:child_process";
 import { SITE_URL } from "./lib/site";
+import { GYMS, PREFS, AREA_MIN } from "./lib/gyms";
 
 export const dynamic = "force-static";
 
 // 全ルート（ページ追加・削除時は必ずここも同一コミットで更新すること）
 const paths = [
   "/",
+  "/gyms/",
+  ...PREFS.filter((p) => p.count >= AREA_MIN).map((p) => `/gyms/area/${p.slug}/`),
+  ...GYMS.map((g) => `/gyms/${g.slug}/`),
   "/about/",
   "/verification-policy/",
   "/contact/",
@@ -18,6 +22,9 @@ const paths = [
 // 未コミットの変更があるときだけ今日の日付にする。
 function sourcesFor(p: string): string[] {
   if (p === "/") return ["app/page.tsx", "app/lib/site.ts"];
+  if (p === "/gyms/") return ["app/gyms/page.tsx", "app/lib/gyms.ts"];
+  if (p.startsWith("/gyms/area/")) return ["app/gyms/area", "app/lib/gyms.ts"];
+  if (p.startsWith("/gyms/")) return ["app/gyms/[slug]", "app/lib/gyms.ts"];
   return [`app${p}`];
 }
 
