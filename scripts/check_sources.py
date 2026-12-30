@@ -21,13 +21,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "data" / "source-check-state.json"
 RSS = "https://prtimes.jp/companyrdf.php?company_id=157719"  # 主催の発表
-UA = "Mozilla/5.0 (compatible; rox-base source check)"
 GAP = 3  # ページ取得の間隔（秒）
+# 2026-12-30: 外部サイトの取得は polite.py を通す（robots確認・ブラウザを名乗らない・403/429/503/ボット画面で止める）
+sys.path.insert(0, str(Path.home() / ".openclaw" / "workspace" / "tools"))
+from polite import get as _polite_get
 
 
 def fetch(url: str, timeout=30) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
+    return _polite_get(url, timeout=timeout, sleep=0)
 
 
 def norm(s: str) -> str:
